@@ -13,6 +13,7 @@ from decimal import Decimal
 from sqlalchemy import Enum, Integer, inspect, select
 
 from app import models  # registra todas as classes no Base.metadata
+from app.core.security import get_password_hash
 from app.database import Base, SessionLocal, engine
 from app.tb_ordem.models import StatusNome
 
@@ -105,7 +106,12 @@ def seed() -> None:
         usuario = db.scalars(select(Usuario)).first()
         if usuario is None:
             usuario = _criar(
-                db, Usuario, name="Usuário Teste", address="Rua Exemplo, 123 - Blumenau/SC"
+                db,
+                Usuario,
+                name="Usuário Teste",
+                email="teste@ecommerce.com",
+                password=get_password_hash("123456"),
+                address="Rua Exemplo, 123 - Blumenau/SC",
             )
         usuario_id = inspect(usuario).identity[0]
 
@@ -138,6 +144,10 @@ def seed() -> None:
         print(f"  status_id    = {status_id}  ({StatusNome.PENDENTE.value})")
         print(f"  status criados: {[m.value for m in StatusNome]}")
         print(f"  pedido_id    = {pedido_id}")
+        print()
+        print("Login no Swagger (Authorize / POST /auth/login):")
+        print("  username = teste@ecommerce.com")
+        print("  password = 123456")
         print()
         print(f"Teste no Swagger: POST /orders/{pedido_id}/items")
         print(f'  body: {{"product_id": {produto_id}, "quantity": 2}}')

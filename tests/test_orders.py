@@ -11,7 +11,12 @@ from app.usuarios.models import Usuario
 
 @pytest.fixture
 def usuario(db) -> Usuario:
-    u = Usuario(name="Lucas", address="Rua A, 1")
+    u = Usuario(
+        name="Lucas",
+        email="lucas@ecommerce.com",
+        password="hash",
+        address="Rua A, 1",
+    )
     db.add(u)
     db.commit()
     return u
@@ -74,7 +79,12 @@ def test_listar_filtra_por_status(client, ids):
 def test_listar_pedidos_do_usuario_filtra_pelo_dono(client, db, usuario):
     # O conftest já cria 2 pedidos com user_id=1, que é o id deste usuário.
     pedido = client.post("/orders", json={"user_id": usuario.usuario_id}).json()
-    outro = Usuario(name="Outro", address="Rua B, 2")
+    outro = Usuario(
+        name="Outro",
+        email="outro@ecommerce.com",
+        password="hash",
+        address="Rua B, 2",
+    )
     db.add(outro)
     db.commit()
 

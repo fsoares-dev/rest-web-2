@@ -75,7 +75,7 @@ exigem o header `Authorization: Bearer <token>`.
 | GET | `/users` | Pública | `200` |
 | GET | `/users/me` | JWT | `200` · `401` — perfil do usuário autenticado |
 | GET | `/users/{id}` | Pública | `200` · `404` |
-| POST | `/users` | Pública | `201` — cadastro aberto; corpo: `name`, `address` |
+| POST | `/users` | Pública | `201` · `409` (email duplicado) — cadastro aberto; corpo: `name`, `email`, `password`, `address` |
 | PATCH | `/users/{id}` | JWT | `200` · `401` · `403` (outro usuário) · `404` |
 | DELETE | `/users/{id}` | JWT | `204` · `401` · `403` (outro usuário) · `404` · `409` (tem pedidos) |
 | GET | `/users/{id}/orders` | JWT | `200` · `401` · `404` (usuário não existe) |

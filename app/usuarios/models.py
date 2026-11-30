@@ -13,5 +13,6 @@ class Usuario(Base):
         Integer, primary_key=True, autoincrement=True
     )
     name: Mapped[str] = mapped_column(String(200), nullable=False)
-    # Sem senha/login: o usuário guarda só nome e endereço de entrega.
+    email: Mapped[str] = mapped_column(String(200), unique=True, index=True, nullable=False)
+    password: Mapped[str] = mapped_column(String(255), nullable=False)
     address: Mapped[str] = mapped_column(String(300), nullable=False)

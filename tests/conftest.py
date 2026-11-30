@@ -85,7 +85,13 @@ def client(db: Session) -> Generator[TestClient, None, None]:
         yield db
 
     def override_get_current_user() -> Usuario:
-        return Usuario(usuario_id=1, name="Usuário Teste", address="Rua Teste, 1")
+        return Usuario(
+            usuario_id=1,
+            name="Usuário Teste",
+            email="teste@ecommerce.com",
+            password="hash",
+            address="Rua Teste, 1",
+        )
 
     app.dependency_overrides[get_db] = override_get_db
     app.dependency_overrides[get_current_user] = override_get_current_user

@@ -19,10 +19,7 @@ class UsuarioRepository:
         return self.db.get(Usuario, usuario_id)
 
     def get_by_email(self, email: str) -> Usuario | None:
-        email_col = getattr(Usuario, "email", None)
-        if email_col is None:
-            return None
-        stmt = select(Usuario).where(email_col == email)
+        stmt = select(Usuario).where(Usuario.email == email)
         return self.db.scalar(stmt)
 
     def count_orders(self, usuario_id: int) -> int:
